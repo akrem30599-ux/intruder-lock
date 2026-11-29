@@ -11,6 +11,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -o intruder_lock.zip pubspec.yaml 'lib/*'
+      - name: Fix type error
+        run: sed -i 's|var bytes = utf8.encode|List<int> bytes = utf8.encode|' lib/main.dart
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
