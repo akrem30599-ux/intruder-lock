@@ -27,7 +27,7 @@ jobs:
       - name: Skip release lint
         run: echo 'allprojects { tasks.configureEach { if (name.startsWith("lintVital")) enabled = false } }' >> android/build.gradle.kts
       - run: flutter pub get
-      - run: flutter build apk --release --dart-define=FIREBASE_API_KEY=AIzaSyB-PZ8sNTyMKP8BVRsgvKVsVdiUjr6dul4--dart-define=FIREBASE_PROJECT_ID=intruder-lock
+      - run: flutter build apk --release --dart-define=FIREBASE_API_KEY=AIzaSyB-PZ8sNTyMKP8BVRsgvKVsVdiUjr6dul4 --dart-define=FIREBASE_PROJECT_ID=intruder-lock
       - uses: actions/upload-artifact@v4
         with:
           name: intruder-lock-apk
